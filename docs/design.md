@@ -54,7 +54,7 @@ DevOps × AI Agent Hackathon 2026 提出作品。
    │  ┌───────────────────────────┐  │
    │  │ root_agent                │  │
    │  │ 「おしかつさぽーたー」      │  │
-   │  │  gemini-2.5-flash         │  │
+   │  │  gemini-3.5-flash         │  │
    │  │   ├─ AgentTool ──────────┐│  │
    │  │   │  live_research_agent ││  │──▶ Google Search
    │  │   │  (google_search)     ││  │    (グラウンディング)
@@ -72,7 +72,7 @@ DevOps × AI Agent Hackathon 2026 提出作品。
 | 要件 | 採用技術 | 備考 |
 |---|---|---|
 | Agent Development Kit | google-adk (Python) | root + search サブエージェント構成 |
-| Gemini API | gemini-2.5-flash | 無料枠。検索グラウンディング対応 |
+| Gemini API | gemini-3.5-flash | 無料枠。検索グラウンディング対応 |
 | Cloud Run | ADKアプリをコンテナデプロイ | 無料枠 (min-instances=0, 512Mi) |
 | DevOps (CI/CD) | GitHub Actions | lint + test + 自動デプロイ |
 

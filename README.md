@@ -34,7 +34,7 @@
    │  ┌───────────────────────────┐  │
    │  │ root_agent                │  │
    │  │ 「おしかつさぽーたー」      │  │
-   │  │  gemini-2.5-flash         │  │
+   │  │  gemini-3.5-flash         │  │
    │  │   ├─ AgentTool ──────────┐│  │
    │  │   │  live_research_agent ││──│──▶ Google Search
    │  │   │  (google_search)     ││  │    (グラウンディング)
@@ -49,7 +49,7 @@
 | ハッカソン要件 | 採用技術 |
 |---|---|
 | Agent Development Kit | google-adk 2.x (Python) — root + 検索サブエージェント |
-| Gemini API | gemini-2.5-flash + Google検索グラウンディング |
+| Gemini API | gemini-3.5-flash + Google検索グラウンディング |
 | Cloud Run | コンテナデプロイ(無料枠構成) |
 | DevOps | GitHub Actions による CI(lint+test) / CD(自動デプロイ) |
 

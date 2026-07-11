@@ -15,7 +15,7 @@ from google.adk.tools import AgentTool, google_search
 from .budget import assess_affordability, get_today
 from .prompts import RESEARCH_INSTRUCTION, ROOT_INSTRUCTION
 
-MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash")
 
 live_research_agent = Agent(
     name="live_research_agent",

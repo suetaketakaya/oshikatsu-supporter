@@ -35,11 +35,11 @@
 - **ツールの使い分け設計**: 情報収集(非定型・LLM向き)はGoogle検索グラウンディング、金額判定(厳密さ必須)は決定的なPython関数ツールに分離。LLMの幻覚が家計判断に混入しない構造
 - **ADKの制約への対応**: 組み込みツール google_search は関数ツールと同一エージェントに同居できないため、検索専任サブエージェントを AgentTool でラップする構成
 - **DevOps**: 予算判定ロジックは境界値まで14ケースのユニットテストで担保。GitHub Actions で push毎に lint+test、mainマージで Cloud Run へ自動デプロイ
-- **無料枠設計**: Cloud Run min-instances=0 + gemini-2.5-flash で、運用コストほぼゼロで審査期間中も公開維持
+- **無料枠設計**: Cloud Run min-instances=0 + gemini-3.5-flash で、運用コストほぼゼロで審査期間中も公開維持
 
 ### 使用技術
 
-Agent Development Kit (ADK) / Gemini API (gemini-2.5-flash) / Google Search グラウンディング / Cloud Run / GitHub Actions / Python / uv
+Agent Development Kit (ADK) / Gemini API (gemini-3.5-flash) / Google Search グラウンディング / Cloud Run / GitHub Actions / Python / uv
 
 ### 今後の展望
 
