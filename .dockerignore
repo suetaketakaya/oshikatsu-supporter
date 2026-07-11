@@ -8,3 +8,5 @@ tests
 docs
 .env
 submit_s
+google-cloud-sdk
+google-cloud-cli-*.tar.gz

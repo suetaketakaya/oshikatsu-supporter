@@ -8,3 +8,7 @@ __pycache__/
 *.pyc
 .pytest_cache/
 .ruff_cache/
+
+# ユーザーがローカル展開したgcloud SDK(コミット禁止)
+google-cloud-sdk/
+google-cloud-cli-*.tar.gz

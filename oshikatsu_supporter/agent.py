@@ -11,11 +11,18 @@ import os
 
 from google.adk.agents import Agent
 from google.adk.tools import AgentTool, google_search
+from google.genai import types
 
 from .budget import assess_affordability, get_today
 from .prompts import RESEARCH_INSTRUCTION, ROOT_INSTRUCTION
 
 MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash")
+
+# 思考モードを絞らないと内部思考でMAX_TOKENSに達し空応答になることがある
+GEN_CONFIG = types.GenerateContentConfig(
+    thinking_config=types.ThinkingConfig(thinking_level="low"),
+    max_output_tokens=8192,
+)
 
 live_research_agent = Agent(
     name="live_research_agent",
@@ -26,6 +33,7 @@ live_research_agent = Agent(
     ),
     instruction=RESEARCH_INSTRUCTION,
     tools=[google_search],
+    generate_content_config=GEN_CONFIG,
 )
 
 root_agent = Agent(
@@ -38,4 +46,5 @@ root_agent = Agent(
         get_today,
         assess_affordability,
     ],
+    generate_content_config=GEN_CONFIG,
 )
