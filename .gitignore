@@ -1,0 +1,10 @@
+# secrets / local
+.env
+submit_s
+
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/

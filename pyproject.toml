@@ -1,0 +1,28 @@
+[project]
+name = "oshikatsu-supporter"
+version = "0.1.0"
+description = "推し活遠征の資金計画を立ててくれるAIエージェント (DevOps × AI Agent Hackathon 2026)"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "google-adk>=1.5.0",
+]
+
+[tool.uv]
+package = false
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.5",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
