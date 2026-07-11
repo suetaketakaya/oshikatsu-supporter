@@ -81,20 +81,27 @@ uv run ruff check .
 
 ## デプロイ
 
+デモ環境: https://oshikatsu-supporter-100228851323.asia-northeast1.run.app
+(左上のアプリ選択で `oshikatsu_supporter` を選び、チャットで話しかけてください)
+
 main ブランチへの push で GitHub Actions が Cloud Run へ自動デプロイします。
 必要な GitHub Secrets:
 
 - `GCP_SA_KEY` — Cloud Run デプロイ権限を持つサービスアカウントのJSONキー
-- `GOOGLE_API_KEY` — Gemini API キー
+
+本番は Vertex AI 経由で Gemini を呼ぶため APIキーは不要です(Cloud Run のサービスアカウント権限で認証)。
+ローカル開発のみ AI Studio の無料APIキーを使います。
 
 手動デプロイ:
 
 ```bash
 gcloud run deploy oshikatsu-supporter \
   --source . --region asia-northeast1 \
-  --allow-unauthenticated --memory 512Mi --min-instances 0 \
-  --set-env-vars GOOGLE_GENAI_USE_VERTEXAI=FALSE,GOOGLE_API_KEY=<your-key>
+  --allow-unauthenticated --memory 512Mi --min-instances 0 --max-instances 1 \
+  --set-env-vars GOOGLE_GENAI_USE_VERTEXAI=TRUE,GOOGLE_CLOUD_PROJECT=<project>,GOOGLE_CLOUD_LOCATION=global
 ```
+
+※ セッションをインメモリ管理しているため `--max-instances 1` が必須です(複数台構成にする場合はセッションDBが必要)。
 
 ## 今後の拡張
 

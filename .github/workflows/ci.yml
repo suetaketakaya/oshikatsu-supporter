@@ -56,7 +56,10 @@ jobs:
           service: oshikatsu-supporter
           region: asia-northeast1
           source: .
+          project_id: tribal-contact-475217-m7
           env_vars: |-
-            GOOGLE_GENAI_USE_VERTEXAI=FALSE
-            GOOGLE_API_KEY=${{ secrets.GOOGLE_API_KEY }}
-          flags: --allow-unauthenticated --memory=512Mi --min-instances=0 --max-instances=2
+            GOOGLE_GENAI_USE_VERTEXAI=TRUE
+            GOOGLE_CLOUD_PROJECT=tribal-contact-475217-m7
+            GOOGLE_CLOUD_LOCATION=global
+          # インメモリセッションのため max-instances=1 必須(複数台だとSession not foundになる)
+          flags: --allow-unauthenticated --memory=512Mi --min-instances=0 --max-instances=1

@@ -60,5 +60,11 @@ AIエージェント, Gemini, GoogleCloud, CloudRun, ADK, 推し活, FinTech, De
 
 ## リンク
 
-- GitHub: (公開後にURLを記入)
-- デモ: (Cloud RunのURLを記入)
+- GitHub: https://github.com/suetaketakaya/oshikatsu-supporter
+- デモ: https://oshikatsu-supporter-100228851323.asia-northeast1.run.app
+
+## デモの触り方(作品説明に記載推奨)
+
+1. デモURLを開く → 左上のアプリ選択で `oshikatsu_supporter` を選択
+2. 例: 「BUMP OF CHICKENのライブに行きたい!出発地は福岡、手取り24万・生活費20万・貯金3万、7/25にボーナス5万入る。行ける?」
+3. エージェントが実際のツアー情報と交通費相場を検索し、判定を返します(30秒〜1分程度)
