@@ -33,11 +33,25 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: google-github-actions/auth@v2
+      - name: Check deploy secrets
+        id: secrets
+        env:
+          GCP_SA_KEY: ${{ secrets.GCP_SA_KEY }}
+        run: |
+          if [ -n "$GCP_SA_KEY" ]; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::GCP_SA_KEY 未設定のためデプロイをスキップしました"
+          fi
+
+      - if: steps.secrets.outputs.available == 'true'
+        uses: google-github-actions/auth@v2
         with:
           credentials_json: ${{ secrets.GCP_SA_KEY }}
 
-      - uses: google-github-actions/deploy-cloudrun@v2
+      - if: steps.secrets.outputs.available == 'true'
+        uses: google-github-actions/deploy-cloudrun@v2
         with:
           service: oshikatsu-supporter
           region: asia-northeast1
